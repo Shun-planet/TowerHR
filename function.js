@@ -362,7 +362,7 @@ ${panel(
     case "settings":
       return panel(
         "Branch desk",
-        `<p>Fictional records for a portfolio demo. Keep personal information out of this workspace. ${memoryOnly ? "Changes last only for this session." : "Changes are stored in this browser."}</p>${row("rename", "Greeting name", data.name)}${row("reset", "Reset demo", "Restore the original sample records")}<a href="../Shun-planet/">Back to Seun’s portfolio ↗</a>`,
+        `<p>Fictional records for a portfolio demo. Keep personal information out of this workspace. ${memoryOnly ? "Changes last only for this session." : "Changes are stored in this browser."}</p>${row("rename", "Greeting name", data.name)}${row("reset", "Reset demo", "Restore the original sample records")}<a href="../Shun-Prime/">Back to Seun’s portfolio ↗</a>`,
       );
   }
 }
