@@ -26,15 +26,16 @@ const departments = ["Operations", "Design", "Engineering", "Finance"],
 function sample() {
   return {
     name: "Seun",
+    rosterVersion: 2,
     people: [
-      ["Chioma Alabi", "Product designer", 1, 0, 360000],
-      ["Saheed Musa", "Frontend developer", 2, 1, 420000],
-      ["Joy Aluko", "Accountant", 3, 0, 320000],
-      ["Rosemary Tony", "Branch officer", 0, 2, 240000],
-      ["Esther Eze", "Illustrator", 1, 1, 285000],
-      ["Femi Ajayi", "Support lead", 0, 0, 310000],
-      ["Ife Wali", "Field officer", 0, 0, 225000],
-      ["Boma Cole", "Web developer", 2, 0, 380000],
+      ["Robert Lewandowski", "Product designer", 1, 0, 360000],
+      ["Erling Halland", "Frontend developer", 2, 1, 420000],
+      ["Raheem Sterling", "Accountant", 3, 0, 320000],
+      ["Harry Kane", "Branch officer", 0, 2, 240000],
+      ["Kevin DeBruyne", "Illustrator", 1, 1, 285000],
+      ["Martin Ødegaard", "Support lead", 0, 0, 310000],
+      ["Kylian Mpabbe", "Field officer", 0, 0, 225000],
+      ["N’golo Kante", "Web developer", 2, 0, 380000],
     ].map(([name, role, d, m, salary], id) => ({
       id,
       name,
@@ -68,8 +69,8 @@ function sample() {
       },
     ],
     log: [
-      "Chioma shared an onboarding update",
-      "Joy requested a payroll review",
+      "Robert shared an onboarding update",
+      "Raheem requested a payroll review",
       "Timi George was shortlisted for an interview",
     ],
   };
@@ -78,6 +79,33 @@ let data = sample(),
   memoryOnly = false;
 try {
   data = JSON.parse(localStorage.getItem(key)) || data;
+  // Update only untouched demo names. Preserve edits, additional staff and messages.
+  if (!data.rosterVersion) {
+    const previous = [
+      "Chioma Alabi",
+      "Saheed Musa",
+      "Joy Aluko",
+      "Rosemary Tony",
+      "Esther Eze",
+      "Femi Ajayi",
+      "Ife Wali",
+      "Boma Cole",
+    ];
+    const original = sample();
+    for (const employee of data.people) {
+      if (employee.name === previous[employee.id])
+        employee.name = original.people[employee.id].name;
+    }
+    data.log = data.log.map((note) =>
+      note === "Chioma shared an onboarding update"
+        ? original.log[0]
+        : note === "Joy requested a payroll review"
+          ? original.log[1]
+          : note,
+    );
+    data.rosterVersion = 2;
+    localStorage.setItem(key, JSON.stringify(data));
+  }
 } catch {
   memoryOnly = true;
 }
