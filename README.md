@@ -1,6 +1,6 @@
 # TowerHR
 
-[Open the branch desk](https://shun-planet.github.io/TowerHR/)
+[Open the branch desk](https://shun-prime.github.io/TowerHR/)
 
 I built TowerHR around the questions a branch manager asks at handover. Who is in the office? Which roles are open? Who is coming in for an interview?
 
